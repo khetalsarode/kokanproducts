@@ -16,6 +16,7 @@ import {
 import { DashShell } from "@/components/dashboard/DashShell";
 import { FoodProductFields } from "@/components/dashboard/FoodProductFields";
 import { KpiCard } from "@/components/dashboard/KpiCard";
+import { SellerVehiclesPanel } from "@/components/dashboard/SellerVehiclesPanel";
 import { StatusBadge } from "@/components/dashboard/StatusBadge";
 import { useAuth } from "@/context/AuthContext";
 import {
@@ -371,6 +372,7 @@ export default function SellerPage() {
         },
         { id: "kyc", label: "KYC registration" },
         { id: "products", label: "My products" },
+        { id: "vehicles", label: "Vehicle rentals" },
         { id: "inventory", label: "Warehouse & shelf life" },
         { id: "submit", label: "Submit product" },
         { id: "requests", label: "Approval status", badge: pendingCount },
@@ -544,6 +546,10 @@ export default function SellerPage() {
             </form>
           )}
         </div>
+      )}
+
+      {tab === "vehicles" && (
+        <SellerVehiclesPanel onMessage={setMsg} />
       )}
 
       {tab === "overview" && (

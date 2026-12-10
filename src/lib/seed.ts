@@ -202,6 +202,19 @@ async function ensureRoleAccounts() {
  * Idempotent catalog seed; role accounts sync from SEED_* secrets into Postgres
  * when the secret fingerprint changes.
  */
+async function ensureSampleRentals() {
+  const sellerEmail = process.env.SEED_SELLER_EMAIL?.trim().toLowerCase() ?? "";
+  if (!sellerEmail) return;
+  const rows = await sql<{ id: string }>(
+    `select id from customers where lower(email) = lower($1) and role = 'seller' limit 1`,
+    [sellerEmail],
+  );
+  const sellerId = rows[0]?.id;
+  if (!sellerId) return;
+  const { ensureSampleRentalVehicles } = await import("@/lib/vehicleRentals");
+  await ensureSampleRentalVehicles(sellerId);
+}
+
 export async function ensureSeeded(): Promise<void> {
   try {
     const { ensureBusinessCategoriesAndAgreements } = await import(
@@ -210,6 +223,7 @@ export async function ensureSeeded(): Promise<void> {
     await ensureBusinessCategoriesAndAgreements();
     await ensureRoleAccounts();
     await ensureCatalog();
+    await ensureSampleRentals();
   } catch (error) {
     console.error("seed failed", error instanceof Error ? error.message : "unknown");
   }

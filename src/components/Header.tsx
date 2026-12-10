@@ -9,6 +9,7 @@ import { useShop } from "@/context/ShopContext";
 
 const links = [
   { href: "/products", label: "Shop" },
+  { href: "/rentals", label: "Rentals" },
   { href: "/products?category=kokum", label: "Kokum" },
   { href: "/products?category=cashews", label: "Cashews" },
   { href: "/products?category=spices", label: "Spices" },
