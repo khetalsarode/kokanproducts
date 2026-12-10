@@ -13,6 +13,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { AdminVehiclesPanel } from "@/components/dashboard/AdminVehiclesPanel";
 import { DashShell } from "@/components/dashboard/DashShell";
 import { FoodProductFields } from "@/components/dashboard/FoodProductFields";
 import { KpiCard } from "@/components/dashboard/KpiCard";
@@ -399,6 +400,7 @@ export default function AdminPage() {
           badge: pendingRequests.length,
         },
         { id: "products", label: "Catalogue" },
+        { id: "vehicles", label: "Vehicle rentals" },
         { id: "inventory", label: "Warehouse & shelf life" },
         {
           id: "agreements",
@@ -414,6 +416,8 @@ export default function AdminPage() {
           {msg}
         </p>
       )}
+
+      {tab === "vehicles" && <AdminVehiclesPanel onMessage={setMsg} />}
 
       {tab === "overview" && (
         <div className="space-y-6">
